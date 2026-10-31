@@ -87,24 +87,80 @@ var MENU = {
     ],*/
     "burgers": [
         {
-            "id": "15259-german-chocolate-killer-brownie-tin-pack",
-            "img": "./img/cardapio/AÇAI/best-seller-cupcake-dozen.f93b21993f6a2da11c975d45b9b0d08f1.png",
-            "name": "AÇAI COMPLETO®",
-            "dsc": "LEITE EM PÓ, AÇAI, LEITE CONDENSADO E NUTELA®",
+            "id": "acai-500ml",
+            "img": "./img/img-açai/MONTE-SEU-AÇAI.png",
+            "name": "Monte seu Açaí®",
+            "dsc": "--->®",
             "price": 18.00
         },
        
+        {
+            "id": "Açaínutela1",
+            "img": "./img/img-açai/açai-nutela.png",
+            "name": "Nutela®",
+            "dsc": "Delicioso açaí com Nutella e leite em pó.®",
+            "price": 18.00
+        },
+          {
+            "id": "Açaímorango2",
+            "img": "./img/img-açai/açai-morango.png",
+            "name": "Morango.®",
+            "dsc": "--->®",
+            "price": 18.00
+        },
+          {
+            "id": "Açaíbanana3",
+            "img": "./img/img-açai/açai-banana.png",
+            "name": "Banana®",
+            "dsc": "Delicioso açaí com banana e leite em pó.®",
+            "price": 18.00
+        },
+          {
+            "id": "AçaíKiwi4",
+            "img": "./img/img-açai/açai-nutela.png",
+            "name": "Kiwi®",
+            "dsc": "Delicioso açaí com kiwi, leite em pó e Nutella.®",
+            "price": 18.00
+        },
     ],
     "sobremesas": [
 
         {
-            "id": "15259-german-chocolate-killer-brownie-tin-pack",
-            "img": "./img/cardapio/AÇAI/best-seller-cupcake-dozen.f93b21993f6a2da11c975d45b9b0d08f1.png",
-            "name": "AÇAI COMPLETO®",
-            "dsc": "LEITE EM PÓ, AÇAI, LEITE CONDENSADO E NUTELA®",
+            "id": "acai-250ml",
+            "img": "./img/img-açai/MONTE-SEU-AÇAI.png",
+            "name": "Monte seu Açaí®",
+            "dsc": "--->®",
             "price": 12.00
         },
-
+       
+        {
+            "id": "Açaínutela5",
+            "img": "./img/img-açai/açai-nutela.png",
+            "name": "Nutela®",
+            "dsc": "Delicioso açaí com Nutella e leite em pó.®",
+            "price": 12.00
+        },
+          {
+            "id": "Açaímorango6",
+            "img": "./img/img-açai/açai-morango.png",
+            "name": "Morango.®",
+            "dsc": "--->®",
+            "price": 12.00
+        },
+          {
+            "id": "Açaíbanana7",
+            "img": "./img/img-açai/açai-banana.png",
+            "name": "Banana®",
+            "dsc": "Delicioso açaí com banana e leite em pó.®",
+            "price": 12.00
+        },
+          {
+            "id": "AçaíKiwi8",
+            "img": "./img/img-açai/açai-nutela.png",
+            "name": "Kiwi®",
+            "dsc": "Delicioso açaí com kiwi, leite em pó e Nutella.®",
+            "price": 12.00
+        },
    
    
        
@@ -195,93 +251,53 @@ var MENU = {
             "dsc": "NOLA Cold Brew Concentrate Bag-in-Box",
             "price": 40
         }
-    ],
-    "pizzas": [
-        {
-            "id": "2-lou-malnatis-deep-dish-pizzas",
-            "img": "./img/cardapio/pizzas/2-lou-malnatis-deep-dish-pizzas.bf0fe065d251a9cca3925b269d443a27.jpg",
-            "name": "Lou Malnati's Pizza",
-            "dsc": "2 Lou Malnati's Deep Dish Pizzas",
-            "price": 67.99
-        },
-        {
-            "id": "23699-choose-your-own-thin-crust-pizza-4-pack",
-            "img": "./img/cardapio/pizzas/choose-your-own-thin-crust-pizza-4-pack.b928a2008eab50c65dc87e59b5952190.jpg",
-            "name": "Bartolini's",
-            "dsc": "Choose Your Own Thin Crust Pizza - 4 Pack",
-            "price": 139
-        },
-        {
-            "id": "choose-your-own-new-haven-style-pizza-6-pack",
-            "img": "./img/cardapio/pizzas/choose-your-own-new-haven-style-pizza-6-pack.ab82828afc6172cdd4017556c15e36dd.jpg",
-            "name": "Zuppardi's Apizza",
-            "dsc": "New Haven-Style Pizza - 6 Pack (Choose Your Own)",
-            "price": 79
-        },
-        {
-            "id": "6-lou-malnatis-deep-dish-pizzas",
-            "img": "./img/cardapio/pizzas/6-lou-malnatis-deep-dish-pizzas.f59993181da5d295668c8a6fb856055e.jpg",
-            "name": "Lou Malnati's Pizza",
-            "dsc": "6 Lou Malnati's Deep Dish Pizzas",
-            "price": 116.99
-        },
-        {
-            "id": "wood-fired-pizzas-best-seller-4-pack",
-            "img": "./img/cardapio/pizzas/wood-fired-pizzas-best-seller-4-pack.1653bb05922ba153ac178f8365d27f6d.jpg",
-            "name": "Pizzeria Bianco",
-            "dsc": "Wood Fired Pizzas Best Seller - 4 Pack",
-            "price": 129
-        },
-        {
-            "id": "236991-choose-your-own-deep-dish-pizza-3-pack",
-            "img": "./img/cardapio/pizzas/choose-your-own-deep-dish-pizza-3-pack.4111791511244a4946bb5c9ad2c17da9.jpg",
-            "name": "Bartolini's",
-            "dsc": "Choose Your Own Deep Dish Pizza - 3 Pack",
-            "price": 139
-        },
-        {
-            "id": "choose-your-own-detroit-style-pizza-3-pack",
-            "img": "./img/cardapio/pizzas/detroit-style-pizza-choose-your-own-3-pack.6b6f4909ffd4066d5471e70eac5c3d89.jpg",
-            "name": "Emmy Squared",
-            "dsc": "Detroit-Style Pizza - Choose Your Own 3 Pack",
-            "price": 89
-        },
-        {
-            "id": "brooklyn-pizza-choose-your-own-5-pack",
-            "img": "./img/cardapio/pizzas/brooklyn-pizza-choose-your-own-5-pack.edc4f476a75207d0af840ce6f225f2b3.jpg",
-            "name": "Paesan's Pizza",
-            "dsc": "Brooklyn Pizza - Choose Your Own 5 Pack",
-            "price": 69
-        },
-        {
-            "id": "choose-your-own-chicago-deep-dish-pizza-4-pack",
-            "img": "./img/cardapio/pizzas/chicago-deep-dish-pizza-4-pack.49927daafa8c147fe9bb2a113e56668e.jpg",
-            "name": "My Pi Pizza",
-            "dsc": "Chicago Deep Dish Pizza - 4 Pack",
-            "price": 129
-        },
-        {
-            "id": "4-lou-malnatis-deep-dish-pizzas",
-            "img": "./img/cardapio/pizzas/4-lou-malnatis-deep-dish-pizzas.8c79eb7506b5752ab3387d8174246b17.jpg",
-            "name": "Lou Malnati's Pizza",
-            "dsc": "4 Lou Malnati's Deep Dish Pizzas",
-            "price": 96.99
-        },
-        {
-            "id": "tonys-custom-pizza-3-pack",
-            "img": "./img/cardapio/pizzas/choose-your-own-pizza-3-pack.fcf7a43e38593007ef2857fe16d6dd26.jpg",
-            "name": "Tony's Pizza Napoletana",
-            "dsc": "Choose Your Own Pizza - 3 Pack",
-            "price": 99
-        },
-        {
-            "id": "plain-thin-crust-pizza-4-pack",
-            "img": "./img/cardapio/pizzas/plain-thin-crust-pizza-4-pack.5540e9d166db2f0853643c6517e4a225.jpg",
-            "name": "The Columbia Inn",
-            "dsc": "Plain Thin Crust Pizza - 4 Pack",
-            "price": 79
-        }
-    ],
+    ],*/
+    "pizzas":[  {
+        "id": "adicional-banana",
+        "img": "./img/cardapio/pizzas/acai_banana_300x300.png",
+        "name": "BANANA",
+        "dsc": "ADICIONAL DE BANANA",
+        "price": 0
+    },
+    
+    
+    {
+        "id": "adicional-morango",
+        "img": "./img/cardapio/pizzas/acai_morango_300x300.png",
+        "name": "MORANGO",
+        "dsc": "ADICIONAL DE MORANGO",
+        "price": 0
+    },
+    {
+        "id": "adicional-nutella",
+        "img": "./img/cardapio/pizzas/acai_nutella_300x300.png",
+        "name": "NUTELLA",
+        "dsc": "ADICIONAL DE NUTELLA",
+        "price": 0
+    },
+    {
+        "id": "adicional-kiwi",
+        "img": "./img/cardapio/pizzas/acai_kiwi_300x300.png",
+        "name": "KIWI",
+        "dsc": "ADICIONAL DE KIWI",
+        "price": 0
+    },
+    {
+        "id": "adicional-pacoca",
+        "img": "./img/cardapio/pizzas/acai_pacoca_300x300.png",
+        "name": "PAÇOCA",
+        "dsc": "ADICIONAL DE PAÇOCA",
+        "price": 0
+    },
+    {
+        "id": "adicional-leite-em-po",
+        "img": "./img/cardapio/pizzas/acai_leite_em_po_300x300.png",
+        "name": "LEITE EM PÓ",
+        "dsc": "ADICIONAL DE LEITE EM PÓ",
+        "price": 0
+    }
+],
+    /*
     "steaks": [
         {
             "id": "california-reserve-filet-mignon-steaks-gift-box",

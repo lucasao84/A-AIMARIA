@@ -27,49 +27,75 @@ cardapio.eventos = {
     }
 }
 
+
 cardapio.metodo = {
 
-    //obter a lista de itens do cardapio
+    // Verifica se existe açaí no carrinho
+    temAcaiNoCarrinho: () => {
+        return MEU_CARRINHO.some(item =>
+            item.id === "acai-500ml" ||
+            item.id === "acai-250ml"
+        );
+    },
 
-    obterItensCardapio: (categoria = 'burgers',vermais = false) => {
-        var filtro = MENU[categoria]
-        console.log(filtro)
+    // Carrega os produtos do cardápio
+    obterItensCardapio: (categoria = 'burgers', vermais = false) => {
 
-            if (!vermais) {
-                $("#itensCardapio").html('')
-                $("#btnVermais").removeClass('hidden');
+        // Bloqueia a categoria de adicionais sem açaí
+        if (
+            categoria === 'pizzas' &&
+            !cardapio.metodo.temAcaiNoCarrinho()
+        ) {
+            cardapio.metodo.mensagem(
+                "Atenção! Escolha primeiro um Açaí de 500ML ou 250ML!",
+                "red",
+                5000
+            );
+            return;
+        }
 
-            }
+        const filtro = MENU[categoria];
 
-      
+        if (!Array.isArray(filtro)) {
+            console.error("Categoria não encontrada:", categoria);
+            return;
+        }
+
+        if (!vermais) {
+            $("#itensCardapio").html('');
+            $("#btnVermais").removeClass('hidden');
+        }
 
         $.each(filtro, (i, e) => {
 
-            let temp = cardapio.templates.item.replace(/\${img}/g, e.img).replace(/\${name}/g, e.name).replace(/\${price}/g, e.price.toFixed(2).replace('.', ','))
-            .replace(/\${id}/g, e.id)
+            let temp = cardapio.templates.item
+                .replace(/\$\{img\}/g, e.img)
+                .replace(/\$\{name\}/g, e.name)
+                .replace(
+                    /\$\{price\}/g,
+                    e.price.toFixed(2).replace('.', ',')
+                )
+                .replace(/\$\{id\}/g, e.id);
 
-
-
-            //botão ver mais foi clicad0 12 itens
-            if (vermais && i >= 8 && i <12){
-                $("#itensCardapio").append(temp)
+            if (vermais && i >= 8 && i < 12) {
+                $("#itensCardapio").append(temp);
             }
 
-            //paginação inicial (8 itens)
             if (!vermais && i < 8) {
-                $("#itensCardapio").append(temp)
+                $("#itensCardapio").append(temp);
             }
-
-        })
-
-        //remove o ativo
+        });
 
         $(".container-menu a").removeClass('active');
+        $("#menu-" + categoria).addClass('active');
 
-        // seta o menu para ativo
-
-        $('#menu-' + categoria).addClass('active')
+        if (vermais || filtro.length <= 8) {
+            $("#btnVermais").addClass('hidden');
+        }
     },
+
+    // MANTENHA AQUI A FUNÇÃO verMais E TODAS AS OUTRAS
+
 
     
     //clique no botao de ver mais
@@ -100,50 +126,78 @@ cardapio.metodo = {
      
 
     //adicionarr ao carrinho o item do cardapio
+
     adicionarAoCarrinho: (id) => {
-        let qntdAtual = parseInt($("#qntd-" + id).text());
 
-        if(qntdAtual > 0) {
-            // obter a categoria ativa
+        let quantidade = parseInt($("#qntd-" + id).text());
 
-            var categoria = $(".container-menu a.active").attr('id').split('menu-')[1];
-
-            //obter a lista de itens
-            let filtro = MENU[categoria];
-
-            //obtem o item
-            let item = $.grep(filtro, (e, i) => { return e.id == id})
-
-            if (item.length > 0) {
-
-
-                //validar se ja existe esse item no carrinho
-
-                let existe = $.grep(MEU_CARRINHO, (elem, index) => { return elem.id == id})
-                 
-
-                //caso ja existe o item do carrinho, altera a quantidade
-                if (existe. length > 0) {
-                    let objIndex = MEU_CARRINHO.findIndex((obj => obj.id == id));
-                    MEU_CARRINHO[objIndex].qntd = MEU_CARRINHO[objIndex].qntd + qntdAtual; 
-                
-                //caso ainda nao exista o item no carrinho adicionar ele
-                } else {
-                    item[0].qntd = qntdAtual;
-                    MEU_CARRINHO.push(item[0])
-                }
-                
-                cardapio.metodo.mensagem("Item adicionado ao carrinho", "green")
-                $("#qntd-" + id).text(0)
-
-                cardapio.metodo.atualizarBadgeTotal();
-
-            }
-
+        if (!quantidade || quantidade <= 0) {
+            cardapio.metodo.mensagem(
+                "Escolha a quantidade primeiro!"
+            );
+            return;
         }
 
-        
+        // Procura o produto nas categorias
+        let produto = null;
+        let categoriaProduto = null;
+
+        for (let categoria of Object.keys(MENU)) {
+            let encontrado = MENU[categoria].find(
+                item => item.id === id
+            );
+
+            if (encontrado) {
+                produto = encontrado;
+                categoriaProduto = categoria;
+                break;
+            }
+        }
+
+        if (!produto) {
+            cardapio.metodo.mensagem(
+                "Produto não encontrado!"
+            );
+            return;
+        }
+
+        // Bloqueia adicionais quando não existe açaí
+        if (
+            categoriaProduto === "pizzas" &&
+            !cardapio.metodo.temAcaiNoCarrinho()
+        ) {
+            cardapio.metodo.mensagem(
+                "Atenção! Escolha primeiro um Açaí de 500ML ou 250ML para adicionar complementos.",
+                "red",
+                5000
+            );
+            return;
+        }
+
+        // Verifica se o produto já está no carrinho
+        let indice = MEU_CARRINHO.findIndex(
+            item => item.id === id
+        );
+
+        if (indice >= 0) {
+            MEU_CARRINHO[indice].qntd += quantidade;
+        } else {
+            MEU_CARRINHO.push({
+                ...produto,
+                qntd: quantidade
+            });
+        }
+
+        cardapio.metodo.mensagem(
+            "Produto adicionado ao carrinho!",
+            "green"
+        );
+
+        $("#qntd-" + id).text(0);
+
+        cardapio.metodo.atualizarBadgeTotal();
     },
+
 
     //atualiza o badge de  totais dos botões "Meu Carrinho"
     atualizarBadgeTotal: () => {
@@ -300,13 +354,46 @@ cardapio.metodo = {
     },
 
     //botão remover item do carrinho
+    
     removerItemCarrinho: (id) => {
-        MEU_CARRINHO = $.grep(MEU_CARRINHO, (e, i) => { return e.id != id})
+
+        const ehAcai = [
+            "acai-500ml",
+            "acai-250ml"
+        ].includes(id);
+
+        if (ehAcai) {
+
+            const outroAcai = MEU_CARRINHO.some(item =>
+                item.id !== id &&
+                (
+                    item.id === "acai-500ml" ||
+                    item.id === "acai-250ml"
+                )
+            );
+
+            const temAdicionais = MEU_CARRINHO.some(item =>
+                MENU.pizzas.some(
+                    adicional => adicional.id === item.id
+                )
+            );
+
+            if (!outroAcai && temAdicionais) {
+                cardapio.metodo.mensagem(
+                    "Remova os adicionais antes de excluir o último açaí!",
+                    "red",
+                    5000
+                );
+                return;
+            }
+        }
+
+        MEU_CARRINHO = MEU_CARRINHO.filter(
+            item => item.id !== id
+        );
+
         cardapio.metodo.carregarCarrinho();
-
-         //atualizar o botão carrinho com a quantidade atualizada
-         cardapio.metodo.atualizarBadgeTotal();
-
+        cardapio.metodo.atualizarBadgeTotal();
     },
 
 
@@ -349,15 +436,52 @@ cardapio.metodo = {
     },
 
      //carregar a etapa endereços
-    carregarEndereço: () => {
-        if (MEU_CARRINHO.length <= 0) {
-            cardapio.metodo.mensagem('Seu carrinho esta vazio')
-            //cardapio.metodo.mensagem('Seu carrino está vazio.')
-            return
-        } 
+  
+carregarEndereço: () => {
 
-        cardapio.metodo.carregarEtapa(2);
-    },
+    // Verifica se o carrinho está vazio
+    if (MEU_CARRINHO.length === 0) {
+        cardapio.metodo.mensagem(
+            "Seu carrinho está vazio!",
+            "red"
+        );
+        return;
+    }
+
+    // Identifica somente os produtos Monte seu Açaí
+    const acaiMontavel = MEU_CARRINHO.some(item => {
+        const nome = String(item.name || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+
+        return nome.includes("monte seu acai");
+    });
+
+    // Verifica os adicionais selecionados
+    const temAdicional = MEU_CARRINHO.some(item =>
+        MENU.pizzas.some(adicional =>
+            String(adicional.id) === String(item.id)
+        )
+    );
+
+    // Bloqueia apenas Monte seu Açaí sem adicionais
+    if (acaiMontavel && !temAdicional) {
+
+        cardapio.metodo.mensagem(
+            "Escolha pelo menos 1 adicional para montar seu açaí!",
+            "red",
+            5000
+        );
+
+        return;
+    }
+
+    // Libera a próxima etapa
+    cardapio.metodo.carregarEtapa(2);
+
+},
+
      
 
     //API ViaCEP
@@ -487,6 +611,126 @@ cardapio.metodo = {
 
         },
 
+
+        
+finalizarPedido: () => {
+
+    if (MEU_CARRINHO.length === 0 || MEU_ENDERECO == null) {
+        cardapio.metodo.mensagem(
+            "Adicione um açaí e informe o endereço primeiro!",
+            "red"
+        );
+        return;
+    }
+
+    const dinheiro = (valor) =>
+        Number(valor || 0).toFixed(2).replace(".", ",");
+
+    const idsAdicionais = (MENU.pizzas || []).map(item =>
+        String(item.id)
+    );
+
+    const adicionais = MEU_CARRINHO.filter(item =>
+        idsAdicionais.includes(String(item.id))
+    );
+
+    const acais = MEU_CARRINHO.filter(item =>
+        !idsAdicionais.includes(String(item.id))
+    );
+
+    const normalizar = (texto) =>
+        String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase();
+
+    const temMontavel = acais.some(item =>
+        normalizar(item.name).includes("monte seu acai")
+    );
+
+    if (acais.length === 0) {
+        cardapio.metodo.mensagem(
+            "Escolha um açaí primeiro!",
+            "red"
+        );
+        return;
+    }
+
+    if (temMontavel && adicionais.length === 0) {
+        cardapio.metodo.mensagem(
+            "Escolha pelo menos 1 adicional para montar seu açaí!",
+            "red",
+            5000
+        );
+        return;
+    }
+
+    const subtotal = MEU_CARRINHO.reduce(
+        (total, item) =>
+            total + Number(item.price) * Number(item.qntd),
+        0
+    );
+
+    const entrega = Number(VALOR_ENTREGA) || 0;
+    const totalFinal = subtotal + entrega;
+
+    let texto = "🛍️ *NOVO PEDIDO - MARIA AÇAÍ VALE*\n\n";
+
+    texto += "Olá! Gostaria de fazer meu pedido de açaí.\n\n";
+
+    texto += "🥤 *AÇAÍ ESCOLHIDO*\n";
+
+    acais.forEach(item => {
+        const quantidade = Number(item.qntd);
+        const preco = Number(item.price);
+
+        texto += `\n${quantidade}x ${item.name}\n`;
+        texto += `Valor unitário: R$ ${dinheiro(preco)}\n`;
+        texto += `Subtotal: R$ ${dinheiro(preco * quantidade)}\n`;
+    });
+
+    texto += "\n🍓 *ADICIONAIS ESCOLHIDOS*\n";
+
+    if (adicionais.length > 0) {
+        adicionais.forEach(item => {
+            texto += `• ${item.qntd}x ${item.name}`;
+
+            if (Number(item.price) > 0) {
+                texto += ` - R$ ${dinheiro(
+                    Number(item.price) * Number(item.qntd)
+                )}`;
+            }
+
+            texto += "\n";
+        });
+    } else {
+        texto += "Nenhum adicional selecionado.\n";
+    }
+
+    texto += "\n📍 *ENDEREÇO DE ENTREGA*\n";
+    texto += `${MEU_ENDERECO.endereço}, ${MEU_ENDERECO.numero}\n`;
+    texto += `${MEU_ENDERECO.bairro}\n`;
+    texto += `${MEU_ENDERECO.cidade} - ${MEU_ENDERECO.uf}\n`;
+    texto += `CEP: ${MEU_ENDERECO.cep}\n`;
+
+    if (MEU_ENDERECO.complemento) {
+        texto += `Complemento: ${MEU_ENDERECO.complemento}\n`;
+    }
+
+    texto += "\n💰 *RESUMO DO PEDIDO*\n";
+    texto += `Subtotal: R$ ${dinheiro(subtotal)}\n`;
+    texto += `Taxa de entrega: R$ ${dinheiro(entrega)}\n`;
+    texto += `*TOTAL DO PEDIDO: R$ ${dinheiro(totalFinal)}*\n`;
+
+    texto += "\n✅ Aguardo a confirmação do meu pedido!";
+
+    const url = `https://wa.me/${CELULAR_EMPRESA}?text=${encodeURIComponent(texto)}`;
+
+    $("#btnEtapaResumo").attr("href", url);
+
+    return url;
+},
+
     
 
 
@@ -495,56 +739,7 @@ cardapio.metodo = {
 
 
     // Atualizar o link do botão do whatsapp
-    finalizarPedido: () => {
-        if (MEU_CARRINHO.length > 0 && MEU_ENDERECO != null) {
-            // Valor da entrega
-            // Exemplo de valor fixo
-            var TOTAL_FINAL = VALOR_CARRINHO + VALOR_ENTREGA;
-    
-            // Inicia o texto do pedido
-            let texto = "Olá, gostaria de fazer um pedido:";
-            
-            // Adiciona os itens do pedido
-            let itens = '';
-            $.each(MEU_CARRINHO, (i, e) => {
-                itens += `*${e.qntd}x* ${e.name} ....... R$ ${e.price.toFixed(2).replace('.', ',')} \n`;
-            });
-            texto += `\n*Itens do pedido:*\n${itens}`;
-    
-            // Adiciona o endereço de entrega
-            texto += '\n*Endereço de entrega:*';
-            texto += `\n${MEU_ENDERECO.endereço}, ${MEU_ENDERECO.numero}, ${MEU_ENDERECO.bairro}`;
-            texto += `\n${MEU_ENDERECO.cidade}-${MEU_ENDERECO.uf} / ${MEU_ENDERECO.cep} ${MEU_ENDERECO.complemento}`;
-    
-            // Adiciona o valor total com entrega
-            texto += `\n\n*Total (com entrega): R$ ${TOTAL_FINAL.toFixed(2).replace('.', ',')}*`;
-    
-            console.log(texto)
-            // Codifica o texto para o formato de URL
-          //  const textoEncoded = encodeURIComponent(texto);
-    
-            // Atualiza o link do WhatsApp
-          //  const whatsappUrl = `https://wa.me/${CELULAR_EMPRESA}?text=${textoEncoded}`;
-          // console.log(whatsappUrl);
 
-            // Exemplo: redirecionar o usuário
-           // window.open(whatsappUrl, '_blank');
-
-           let encode = encodeURI(texto);
-           let URL = `https://wa.me/${CELULAR_EMPRESA}?text=${encode}`;
-
-
-           $("#btnEtapaResumo").attr('href', URL)
-
-
-           
-
-
-
-        } else {
-            console.error("Carrinho vazio ou endereço não preenchido.");
-        }
-    },
      
 
     //carregar o link botão reserva
@@ -684,6 +879,18 @@ document.getElementById('btnDepoimento').addEventListener('click', function (eve
 });
 
 
+
+$(document).on("click", "#btnEtapaResumo", function (event) {
+
+    event.preventDefault();
+
+    const url = cardapio.metodo.finalizarPedido();
+
+    if (url) {
+        window.location.href = url;
+    }
+
+});
 
 
 
