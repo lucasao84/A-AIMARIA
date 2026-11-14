@@ -117,11 +117,34 @@ var MENU = {
         },
           {
             "id": "AçaíKiwi4",
-            "img": "./img/img-açai/açai-nutela.png",
+            "img": "./img/img-açai/açai-kiwi.png",
             "name": "Kiwi®",
             "dsc": "Delicioso açaí com kiwi, leite em pó e Nutella.®",
             "price": 18.00
         },
+         {
+            "id": "AçaíFines1",
+            "img": "./img/img-açai/açai1.png",
+            "name": "Mousse de Morango De Geleia e Leite e Ninho®",
+            "dsc": "mouse de leite ninho com geleia de morango.®",
+            "price": 18.00
+        },
+             {
+            "id": "AçaíFines2",
+            "img": "./img/img-açai/açai2.png",
+            "name": "Mousse de Abacaxi e Leite Ninho®",
+            "dsc": "Mousse de Leite Ninho e Abacaxi®",
+            "price": 18.00
+        },
+               {
+            "id": "AçaíFines3",
+            "img": "./img/img-açai/açai3.png",
+            "name": "Mousse de Chocolate®",
+            "dsc": "Mousse de chocolate e Leite e Ninho®",
+            "price": 18.00
+        },
+        
+
     ],
     "sobremesas": [
 
@@ -156,12 +179,33 @@ var MENU = {
         },
           {
             "id": "AçaíKiwi8",
-            "img": "./img/img-açai/açai-nutela.png",
+            "img": "./img/img-açai/açai-kiwi.png",
             "name": "Kiwi®",
             "dsc": "Delicioso açaí com kiwi, leite em pó e Nutella.®",
             "price": 12.00
         },
-   
+          {
+            "id": "AçaíFines4",
+            "img": "./img/img-açai/açai1.png",
+            "name": "Mousse de Morango e Gelia e Leite e Ninho®",
+            "dsc": "mouse de leite ninho com geleia de morango.®",
+            "price": 12.00
+        },
+             {
+            "id": "AçaíFines5",
+            "img": "./img/img-açai/açai2.png",
+            "name": "Mousse de Abacaxi e Leite e Ninho®",
+            "dsc": "Mousse de leite ninho com abacaxi®",
+            "price": 12.00
+        },
+               {
+            "id": "AçaíFines6",
+            "img": "./img/img-açai/açai3.png",
+            "name": "Mousse de Chocolate e Leite e Ninho®",
+            "dsc": "Mousse de chocolate e Leite e Ninho®",
+            "price": 12.00
+        },
+        
    
        
     ],
@@ -295,7 +339,35 @@ var MENU = {
         "name": "LEITE EM PÓ",
         "dsc": "ADICIONAL DE LEITE EM PÓ",
         "price": 0
-    }
+    },
+    {
+        "id": "musse-chocolate",
+        "img": "./img/cardapio/pizzas/musse-chocolate.png",
+        "name": "MUSSE DE CHOCOLATE",
+        "dsc": "ADICIONAL DE PAÇOCA",
+        "price": 0
+    }, 
+    {
+        "id": "musse-leiteninho",
+        "img": "./img/cardapio/pizzas/musse-leiteninho.png",
+        "name": "LEITE NINHO",
+        "dsc": "ADICIONAL DE PAÇOCA",
+        "price": 0
+    },  
+    {
+        "id": "musse-morango",
+        "img": "./img/cardapio/pizzas/muse-mogango.png",
+        "name": "MUSSE DE MORANGO",
+        "dsc": "ADICIONAL DE PAÇOCA",
+        "price": 0
+    },    
+    {
+        "id": "geleia",
+        "img": "./img/cardapio/pizzas/geleia.png",
+        "name": "GELEIA",
+        "dsc": "ADICIONAL DE PAÇOCA",
+        "price": 0
+    },
 ],
     /*
     "steaks": [
