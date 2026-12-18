@@ -142,8 +142,23 @@ var MENU = {
             "name": "Mousse de Chocolate®",
             "dsc": "Mousse de chocolate e Leite e Ninho®",
             "price": 18.00
+        }, ],
+        "bebidas": [
+        {
+            "id": "hong-kong-boba-tea-kit-for-6",
+            "img": "./img/img-açai/trufado-morango.png",
+            "name": "Trufado Morango",
+            "dsc": "Leite Ninho com morango 🍓",
+            "price": 20.00
         },
-        
+        {
+            "id": "guys-caliente-margaritas-for-12",
+            "img": "./img/img-açai/trufado-chocolate.png",
+            "name": "Trufado Chocolate",
+            "dsc": "Leite com chocolate 🍫",
+            "price": 20.00
+        },
+      
 
     ],
     "sobremesas": [
